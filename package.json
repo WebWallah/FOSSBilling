@@ -7,7 +7,7 @@
     "build": "npm run check && npm run build-core && npm run build-themes",
     "build:production": "NODE_ENV=production npm run build",
     "build-core": "node ./frontend/esbuild.mts",
-    "build-themes": "npm run build-admin_default && npm run build -w huraga",
+    "build-themes": "npm run build-admin_default && npm run build -w huraga && npm run build -w hostxify_admin && npm run build -w hostxify_client",
     "build-huraga": "npm run build -w huraga",
     "build-admin_default": "npm run build -w admin_default",
     "check": "npm run check-types && npm run check-icons",
@@ -16,7 +16,8 @@
     "check-icons": "node ./frontend/tools/check-icons.mts",
     "test:js": "node --test 'frontend/core/tests/**/*.test.mts' 'frontend/tools/tests/**/*.test.mts' 'src/themes/default/admin/assets/js/**/*.test.mts'",
     "pw:open": "playwright test --ui",
-    "pw:run": "playwright test"
+    "pw:run": "playwright test",
+    "build-hostxify": "npm run build -w hostxify_admin && npm run build -w hostxify_client"
   },
   "repository": {
     "type": "git",
@@ -27,7 +28,9 @@
   },
   "workspaces": [
     "src/themes/default/client",
-    "src/themes/default/admin"
+    "src/themes/default/admin",
+    "src/themes/hostxify/client",
+    "src/themes/hostxify/admin"
   ],
   "devDependencies": {
     "@playwright/test": "1.65.0",

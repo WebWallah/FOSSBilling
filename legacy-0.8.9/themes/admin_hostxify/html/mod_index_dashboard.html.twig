@@ -38,6 +38,19 @@
     </div>
     {% endfor %}
 
+<div class="hx-admin-hero">
+    <div>
+        <h1>{{ 'Welcome back'|trans }}, {{ admin.profile_get.name }}</h1>
+        <p>{{ 'Here is what is happening across your business today.'|trans }}</p>
+    </div>
+    <div class="hx-admin-actions">
+        {% if admin.system_is_allowed({ 'mod': 'client' }) %}<a class="btn btn-light" href="{{ 'client'|url }}">{{ 'Clients'|trans }}</a>{% endif %}
+        {% if admin.system_is_allowed({ 'mod': 'order' }) %}<a class="btn btn-light" href="{{ 'order'|url }}">{{ 'Orders'|trans }}</a>{% endif %}
+        {% if admin.system_is_allowed({ 'mod': 'invoice' }) %}<a class="btn btn-light" href="{{ 'invoice'|url }}">{{ 'Invoices'|trans }}</a>{% endif %}
+        {% if admin.system_is_allowed({ 'mod': 'support' }) %}<a class="btn btn-outline-light" href="{{ 'support'|url }}">{{ 'Tickets'|trans }}</a>{% endif %}
+    </div>
+</div>
+
 <div class="row row-deck row-cards">
     {% if admin.system_is_allowed({ 'mod': 'stats' }) %}
         {% set stats = admin.stats_get_summary %}

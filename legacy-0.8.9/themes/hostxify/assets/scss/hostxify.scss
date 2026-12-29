@@ -1009,3 +1009,25 @@ textarea.form-control { border-radius: 18px; }
 .nav-pills .nav-link { color: var(--hx-muted); border-radius: 999px; }
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link { background: var(--hx-accent); color: #fff; }
 .nav-pills.flex-column .nav-link.active { background: var(--hx-accent); color: #fff; }
+
+// Detail pages: service & invoice ---------------------------------
+.hx-detail-hero {
+    display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; margin-bottom: 1.25rem; padding: 1.35rem 1.5rem;
+    background: var(--hx-surface); border: 1px solid var(--hx-border); border-radius: 24px;
+    h1 { font-size: 1.45rem; margin: 0; }
+    p { margin: .1rem 0 0; color: var(--hx-muted); }
+    .hx-service-icon.hx-lg { width: 56px; height: 56px; border-radius: 18px; .icon { width: 26px; height: 26px; } }
+    .hx-detail-title { flex: 1; min-width: 180px; }
+    &.is-unpaid { border-color: #f1b3b3; }
+}
+.hx-detail-total {
+    display: flex; flex-direction: column; align-items: flex-end; gap: .2rem;
+    small { color: var(--hx-muted); font-size: .75rem; }
+    strong { font-size: 1.8rem; font-family: var(--hx-font-head, inherit); line-height: 1; }
+}
+.order-manage .card-footer { background: transparent; border-top: 1px solid var(--hx-border); padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem;
+    .btn { margin: 0; } }
+.order-manage .table, .invoice-invoice .table { --bs-table-bg: transparent; }
+.order-manage .card-body > .table > tbody > tr > td:first-child { width: 38%; color: var(--hx-muted); }
+.order-manage .card-body > .table { border-color: var(--hx-border); }
+@media (max-width: 575.98px) { .hx-detail-total { align-items: flex-start; } .order-manage .card-body > .table > tbody > tr > td:first-child { width: 45%; } }

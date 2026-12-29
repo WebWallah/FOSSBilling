@@ -501,3 +501,15 @@ h1, h2, h3, h4, h5, h6, .page-title, .card-title {
 .alert { border-radius: 16px; border: 0; }
 .modal-content { border-radius: 24px; background: var(--hx-surface); }
 .page-link { border-radius: 10px; }
+
+// Admin dashboard hero ---------------------------------------------
+.hx-admin-hero {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    margin-bottom: 1.25rem; padding: 1.5rem 1.75rem; border-radius: 24px; color: #fff;
+    background: linear-gradient(120deg, #4c2ff0, #2b1a9e);
+    h1 { color: #fff; font-size: 1.5rem; margin: 0; }
+    p { margin: .2rem 0 0; opacity: .8; }
+    .hx-admin-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .btn { border-radius: 999px; font-weight: 600; }
+    .btn-light { color: #3a20c8; }
+}

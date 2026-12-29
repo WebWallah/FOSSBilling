@@ -1,0 +1,37 @@
+name: HostXify theme release (FOSSBilling 0.8.9)
+
+on:
+  push:
+    tags:
+      - 'hostxify-v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build themes on the upstream 0.8.9 base
+        run: ./legacy-0.8.9/build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hostxify-theme-0.8.9
+          path: legacy-0.8.9/dist/hostxify-theme-0.8.9.zip
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/hostxify-v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" legacy-0.8.9/dist/hostxify-theme-0.8.9.zip \
+            --title "HostXify theme ${GITHUB_REF_NAME#hostxify-v}" \
+            --notes "Client (hostxify) and admin (admin_hostxify) themes for FOSSBilling 0.8.9. See legacy-0.8.9/UPDATING.md."

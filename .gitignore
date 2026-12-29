@@ -44,3 +44,4 @@ tests/E2E/Playwright/artifacts
 # Legacy output location (pre-4662 checkouts may still hold manifests with credentials)
 tools/demo-seed/manifest*.json
 .ddev/*.sql.gz
+legacy-0.8.9/dist/

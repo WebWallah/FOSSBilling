@@ -1,0 +1,56 @@
+{% extends request.ajax ? "layout_blank.html.twig" : "layout_default.html.twig" %}
+{% set active_menu = 'services' %}
+
+{% import "macro_functions.html.twig" as mf %}
+
+{% block meta_title %}{{ 'My Products & Services'|trans }}{% endblock %}
+
+{% block body_class %}order-list{% endblock %}
+{% block breadcrumb %}
+    <li class="breadcrumb-item active" aria-current="page">{{ 'Services'|trans }}</li>
+{% endblock %}
+
+{% block content %}
+{% set orders = client.order_get_list({"per_page":12, "page":request.page, "hide_addons":1}) %}
+<div class="hx-page-head">
+    <div>
+        <h1>{{ 'Services'|trans }}</h1>
+        <p>{{ 'All of your orders are displayed here. Click on any service to get full information about it.'|trans }}</p>
+    </div>
+    <a class="btn btn-primary" href="{{ 'order'|url }}">{{ 'New Order'|trans }}</a>
+</div>
+
+{% if orders.list %}
+<div class="hx-service-grid">
+    {% for order in orders.list %}
+    <a class="hx-service" href='{{ "order/service/manage/#{order.id}"|url }}'>
+        <div class="hx-service-top">
+            <span class="hx-service-icon"><svg class="icon"><use xlink:href="#apps"></use></svg></span>
+            {{ mf.status_badge(order.status, 'order') }}
+        </div>
+        <h3>{{ order.title }}</h3>
+        <div class="hx-service-meta">#{{ order.id }}{% if order.period %} &middot; {{ order.period|period_title }}{% endif %}</div>
+        <div class="hx-service-foot">
+            <div>
+                <small>{{ 'Price'|trans }}</small>
+                <strong>{{ order.total|format_currency(order.currency ?? default_currency) }}</strong>
+            </div>
+            <div class="text-end">
+                <small>{{ 'Next Due Date'|trans }}</small>
+                <strong>{% if order.expires_at %}{{ order.expires_at|format_date }}{% else %}&ndash;{% endif %}</strong>
+            </div>
+        </div>
+        <span class="hx-service-cta">{{ 'Manage'|trans }} &rarr;</span>
+    </a>
+    {% endfor %}
+</div>
+{{ include('partial_pagination.html.twig', { 'list': orders, 'url': 'order/service' }) }}
+{% else %}
+<div class="hx-empty">
+    <span class="hx-empty-icon"><svg class="icon"><use xlink:href="#apps"></use></svg></span>
+    <h3>{{ 'No orders yet'|trans }}</h3>
+    <p>{{ 'Browse our catalogue and start your first service.'|trans }}</p>
+    <a class="btn btn-primary" href="{{ 'order'|url }}">{{ 'Browse products'|trans }}</a>
+</div>
+{% endif %}
+{% endblock %}

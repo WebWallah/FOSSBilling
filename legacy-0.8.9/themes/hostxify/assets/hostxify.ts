@@ -140,4 +140,19 @@ document.addEventListener('DOMContentLoaded', () => {
       });
   }
 
+  /**
+   * Order flow: open the product picker straight away when nothing else is expanded.
+   */
+  const orderManager = document.getElementById('orderManager');
+  if (orderManager) {
+    window.setTimeout(() => {
+      if (!orderManager.querySelector('.accordion-collapse.show')) {
+        const first = orderManager.querySelector('.accordion-collapse');
+        if (first) {
+          Collapse.getOrCreateInstance(first, { toggle: false }).show();
+        }
+      }
+    }, 400);
+  }
+
 });
